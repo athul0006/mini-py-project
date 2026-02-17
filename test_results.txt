@@ -1,0 +1,75 @@
+STDOUT:
+Initialized Default Fraud Rules
+Initialized Default Fraud Rules
+Initialized Default Fraud Rules
+Initialized Default Fraud Rules
+Initialized Default Fraud Rules
+Initialized Default Fraud Rules
+Initialized Default Fraud Rules
+
+STDERR:
+test_r1_micro_transaction (test_rules.FraudDetectionTestCase.test_r1_micro_transaction)
+R1: Transaction amount <= 10 ... C:\Users\athul\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\sql\schema.py:3624: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+C:\Users\athul\Desktop\Micro Transaction Project\test_rules.py:36: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  txn = Transaction(user_id=self.user.id, amount=5.0, timestamp=datetime.utcnow(), beneficiary="Test")
+C:\Users\athul\Desktop\Micro Transaction Project\fraud_detection.py:20: SAWarning: Object of type <Transaction> not in session, add operation along 'User.transactions' will not proceed (This warning originated from the Session 'autoflush' process, which was invoked automatically in response to a user-initiated operation. Consider using ``no_autoflush`` context manager if this warning happened while initializing objects.)
+  rules = {r.rule_code: r for r in FraudRule.query.filter_by(is_active=True).all()}
+ok
+test_r2_high_frequency (test_rules.FraudDetectionTestCase.test_r2_high_frequency)
+R2: > 5 transactions within 10 minutes ... C:\Users\athul\Desktop\Micro Transaction Project\test_rules.py:46: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t = Transaction(user_id=self.user.id, amount=50.0, timestamp=datetime.utcnow() - timedelta(minutes=1), beneficiary=f"B{i}")
+C:\Users\athul\Desktop\Micro Transaction Project\test_rules.py:49: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  txn = Transaction(user_id=self.user.id, amount=50.0, timestamp=datetime.utcnow(), beneficiary="New")
+ok
+test_r3_repeated_amount (test_rules.FraudDetectionTestCase.test_r3_repeated_amount)
+R3: Same amount >= 3 times within 15 minutes ... C:\Users\athul\Desktop\Micro Transaction Project\test_rules.py:58: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  Transaction(user_id=self.user.id, amount=50.0, timestamp=datetime.utcnow() - timedelta(minutes=1), beneficiary="B1"),
+C:\Users\athul\Desktop\Micro Transaction Project\test_rules.py:59: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  Transaction(user_id=self.user.id, amount=50.0, timestamp=datetime.utcnow() - timedelta(minutes=2), beneficiary="B2")
+C:\Users\athul\Desktop\Micro Transaction Project\test_rules.py:61: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  txn = Transaction(user_id=self.user.id, amount=50.0, timestamp=datetime.utcnow(), beneficiary="B3")
+ok
+test_r4_unusual_time (test_rules.FraudDetectionTestCase.test_r4_unusual_time)
+R4: Transaction between 12:00 AM - 4:00 AM ... C:\Users\athul\Desktop\Micro Transaction Project\test_rules.py:70: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  txn_time = datetime.utcnow().replace(hour=2, minute=0, second=0)
+ok
+test_r5_sudden_spike (test_rules.FraudDetectionTestCase.test_r5_sudden_spike)
+R5: Amount > 3x user average ... C:\Users\athul\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\sql\schema.py:410: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019E43D24C70>
+  def _gen_cache_key(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\athul\Desktop\Micro Transaction Project\test_rules.py:79: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  txn = Transaction(user_id=self.user.id, amount=301.0, timestamp=datetime.utcnow(), beneficiary="Test")
+ok
+test_r6_new_beneficiary (test_rules.FraudDetectionTestCase.test_r6_new_beneficiary)
+R6: Beneficiary not in history ... C:\Users\athul\Desktop\Micro Transaction Project\test_rules.py:86: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  history = [Transaction(beneficiary="OldBen", timestamp=datetime.utcnow())]
+C:\Users\athul\Desktop\Micro Transaction Project\test_rules.py:87: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  txn = Transaction(user_id=self.user.id, amount=50.0, timestamp=datetime.utcnow(), beneficiary="NewBen")
+ok
+test_r7_location_change (test_rules.FraudDetectionTestCase.test_r7_location_change)
+R7: Different location within short time ... C:\Users\athul\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\orm\interfaces.py:1040: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019E43C923E0>
+  if path_key in context.attributes:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\athul\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\orm\interfaces.py:1040: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019E43D244F0>
+  if path_key in context.attributes:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\athul\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\orm\interfaces.py:1040: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019E43D24A90>
+  if path_key in context.attributes:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\athul\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\orm\interfaces.py:1040: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019E43D25300>
+  if path_key in context.attributes:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\athul\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\orm\interfaces.py:1040: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019E43D25B70>
+  if path_key in context.attributes:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\athul\Desktop\Micro Transaction Project\test_rules.py:96: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  timestamp=datetime.utcnow() - timedelta(minutes=30)
+C:\Users\athul\Desktop\Micro Transaction Project\test_rules.py:98: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  txn = Transaction(user_id=self.user.id, amount=50.0, location="London", timestamp=datetime.utcnow(), beneficiary="Test")
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.086s
+
+OK

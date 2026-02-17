@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+
+    <!-- Transaction History -->
+    <div>
+        <h2>My Transactions</h2>
+        <div class="card">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Beneficiary</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Risk Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for txn in transactions %}
+                    <tr>
+                        <td>{{ txn.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ txn.beneficiary }}</td>
+                        <td>${{ txn.amount }}</td>
+                        <td>
+                            <span class="badge 
+                                {% if txn.status == 'approved' %}bg-green
+                                {% elif txn.status == 'blocked' %}bg-red
+                                {% else %}bg-yellow{% endif %}">
+                                {{ txn.status|upper }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if txn.risk_level != 'Low' %}
+                            <span style="font-size: 0.8em; color: var(--danger-color);">
+                                {{ txn.risk_level }} - {{ txn.flagged_reasons }}
+                            </span>
+                            {% else %}
+                            <span style="color: #94a3b8;">-</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" style="text-align:center;">No transactions found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Make Transaction -->
+    <div>
+        <div class="card"
+            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; margin-bottom: 2rem;">
+            <h3>Current Balance</h3>
+            <div style="font-size: 2.5em; font-weight: bold;">${{ "%.2f"|format(current_user.balance) }}</div>
+        </div>
+
+        <h2>New Transaction</h2>
+        <div class="card" style="border-top: 4px solid var(--primary-color);">
+            <form action="{{ url_for('main.new_transaction') }}" method="POST">
+                <div class="form-group">
+                    <label>Beneficiary</label>
+                    <input type="text" name="beneficiary" class="form-control" required
+                        placeholder="e.g. Amazon, John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Amount ($)</label>
+                    <input type="number" step="0.01" name="amount" class="form-control" required placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <select name="location" class="form-control">
+                        <option value="New York">New York</option>
+                        <option value="London">London</option>
+                        <option value="Tokyo">Tokyo</option>
+                        <option value="Unknown">Unknown (Suspicious)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Pay Now</button>
+            </form>
+            <div style="margin-top: 1rem; background: #f1f5f9; padding: 1rem; border-radius: 0.5rem; font-size: 0.9em;">
+                <strong>Test Triggers:</strong>
+                <ul style="padding-left: 1.2rem; margin-bottom: 0;">
+                    <li>Amount &lt; $10 (R1)</li>
+                    <li>Same amount 3x (R3)</li>
+                    <li>3x Avg Amount (R5)</li>
+                    <li>Change Location (R7)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

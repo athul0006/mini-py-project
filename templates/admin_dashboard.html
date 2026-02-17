@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h2>Admin Dashboard</h2>
+    <div>
+        <a href="{{ url_for('main.admin_dashboard') }}"
+            class="btn {% if not request.args.get('status') %}btn-primary{% else %}btn-secondary{% endif %}">All</a>
+        <a href="{{ url_for('main.admin_dashboard', status='flagged') }}" class="btn bg-yellow"
+            style="margin-left: 0.5rem;">Flagged Only</a>
+    </div>
+</div>
+
+<div class="card">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Beneficiary</th>
+                <th>Amount</th>
+                <th>Time</th>
+                <th>Risk</th>
+                <th>Reasons</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for txn in transactions %}
+            <tr style="{% if txn.status == 'flagged' %}background-color: #fffbeb;{% endif %}">
+                <td>#{{ txn.id }}</td>
+                <td>{{ txn.user.username }}</td>
+                <td>{{ txn.beneficiary }}</td>
+                <td>${{ txn.amount }}</td>
+                <td>{{ txn.timestamp.strftime('%H:%M %d/%m') }}</td>
+                <td>
+                    <span style="font-weight: bold; color: 
+                        {% if txn.risk_level == 'High' %}var(--danger-color)
+                        {% elif txn.risk_level == 'Medium' %}var(--warning-color)
+                        {% else %}var(--success-color){% endif %}">
+                        {{ txn.risk_level }}
+                    </span>
+                </td>
+                <td><small>{{ txn.flagged_reasons or '-' }}</small></td>
+                <td>
+                    <span class="badge 
+                        {% if txn.status == 'approved' %}bg-green
+                        {% elif txn.status == 'blocked' %}bg-red
+                        {% elif txn.status == 'flagged' %}bg-yellow
+                        {% else %}bg-gray{% endif %}">
+                        {{ txn.status|upper }}
+                    </span>
+                </td>
+                <td>
+                    {% if txn.status == 'flagged' %}
+                    <div style="display: flex; gap: 0.5rem;">
+                        <form action="{{ url_for('main.admin_action', txn_id=txn.id) }}" method="POST">
+                            <input type="hidden" name="action" value="approve">
+                            <button class="btn btn-success"
+                                style="padding: 0.25rem 0.5rem; font-size: 0.8em;">✓</button>
+                        </form>
+                        <form action="{{ url_for('main.admin_action', txn_id=txn.id) }}" method="POST">
+                            <input type="hidden" name="action" value="block">
+                            <button class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.8em;">✗</button>
+                        </form>
+                    </div>
+                    {% else %}
+                    <span style="color: #cbd5e1;">-</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
